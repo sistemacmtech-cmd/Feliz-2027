@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
-  <title>Surpresa de 2027 ✨</title>
+  <title>Surpresa de Ano Novo 🥂</title>
   <style>
     :root {
       --bg: #09090b;
@@ -41,21 +41,19 @@
       z-index: 2;
       min-height: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px 48px;
-      gap: 16px;
+      padding: 24px 16px;
     }
 
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: rgba(17, 17, 20, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px 24px;
+      border-radius: 26px;
+      padding: 36px 24px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
@@ -73,31 +71,31 @@
     }
 
     h1 {
-      font-size: 1.55rem;
-      line-height: 1.25;
+      font-size: 1.5rem;
+      line-height: 1.3;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
+      font-size: 1rem;
+      margin-bottom: 26px;
     }
 
     .star-btn {
-      width: 116px;
-      height: 116px;
+      width: 118px;
+      height: 118px;
       border-radius: 999px;
       border: 1px solid rgba(234, 179, 8, 0.45);
       background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--surface-2));
       color: var(--gold);
-      font-size: 3.3rem;
+      font-size: 3.4rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
       box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.35);
       animation: pulse 2.2s infinite;
     }
@@ -112,8 +110,8 @@
 
     .reveal {
       display: none;
-      margin-top: 24px;
-      padding-top: 22px;
+      margin-top: 26px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
       animation: fadeUp 0.45s ease forwards;
     }
@@ -125,96 +123,66 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .year {
-      font-size: 2.3rem;
+    .glasses {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: toast 1.6s ease-in-out infinite;
+    }
+
+    @keyframes toast {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-6deg) scale(1.08); }
+    }
+
+    .title-new-year {
+      font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
     }
 
     .msg {
-      margin-top: 10px;
+      margin-top: 12px;
       color: #e4e4e7;
-      line-height: 1.55;
+      line-height: 1.6;
       font-size: 1rem;
     }
 
-    .controls {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(17, 17, 20, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+    .actions {
+      margin-top: 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .controls-head {
-      display: flex;
-      justify-content: space-between;
+    .whatsapp-btn {
+      display: inline-flex;
       align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .toggle-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .panel {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .panel.hidden { display: none; }
-
-    input, textarea {
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.94rem;
-      font-family: inherit;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    button.action {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.action.primary {
+      padding: 13px 18px;
+      border-radius: 14px;
       background: var(--text);
       color: var(--bg);
-      border-color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .status {
-      font-size: 0.82rem;
-      color: var(--gold);
-      min-height: 18px;
+    .whatsapp-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .replay-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -223,137 +191,50 @@
 
   <main class="app">
     <section class="card" aria-live="polite">
-      <div class="tag">Edição 2027</div>
-      <h1 id="headline">Deixei uma surpresa de 2027 pra você ✨</h1>
+      <div class="tag">Ano Novo</div>
+      <h1>Deixei uma surpresa de Ano Novo pra você 🥂</h1>
       <p class="subtitle">Toque na estrela 👇</p>
 
-      <button id="starBtn" class="star-btn" type="button" aria-label="Abrir surpresa de Feliz 2027">
+      <button id="starBtn" class="star-btn" type="button" aria-label="Abrir surpresa de Feliz Ano Novo">
         ★
       </button>
 
       <div id="reveal" class="reveal">
-        <div class="year" id="greeting">Feliz 2027!</div>
-        <p class="msg" id="message">
-          Que 2027 chegue com saúde, paz, conquistas e muitos motivos para sorrir.
+        <div class="glasses" aria-hidden="true">🥂</div>
+        <div class="title-new-year">Feliz Ano Novo!</div>
+        <p class="msg">
+          Que o novo ciclo venha com saúde, paz, prosperidade, brindes inesquecíveis e muitos fogos iluminando seus caminhos.
         </p>
-      </div>
-    </section>
 
-    <section class="controls">
-      <div class="controls-head">
-        <span>Personalizar e compartilhar</span>
-        <button id="togglePanel" class="toggle-btn" type="button">Ocultar</button>
-      </div>
-
-      <div id="panel" class="panel">
-        <input id="nameInput" type="text" placeholder="Nome de quem vai receber (ex.: Rosi)" />
-        <textarea id="msgInput" rows="2" placeholder="Mensagem de Feliz 2027">Que 2027 chegue com saúde, paz, conquistas e muitos motivos para sorrir.</textarea>
-
-        <div class="row">
-          <button id="copyLinkBtn" class="action" type="button">Copiar link</button>
-          <button id="copyWhatsBtn" class="action primary" type="button">Copiar WhatsApp</button>
+        <div class="actions">
+          <a id="whatsappLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+            Enviar no WhatsApp
+          </a>
+          <button id="replayBtn" class="replay-btn" type="button">Soltar mais fogos</button>
         </div>
-        <div id="status" class="status"></div>
       </div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "feliz_2027_config_v1";
-    const params = new URLSearchParams(window.location.search);
-
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (_) {}
-
-    const nameInput = document.getElementById("nameInput");
-    const msgInput = document.getElementById("msgInput");
-    const headline = document.getElementById("headline");
-    const greeting = document.getElementById("greeting");
-    const messageEl = document.getElementById("message");
-    const reveal = document.getElementById("reveal");
     const starBtn = document.getElementById("starBtn");
-    const copyLinkBtn = document.getElementById("copyLinkBtn");
-    const copyWhatsBtn = document.getElementById("copyWhatsBtn");
-    const statusEl = document.getElementById("status");
-    const togglePanel = document.getElementById("togglePanel");
-    const panel = document.getElementById("panel");
+    const reveal = document.getElementById("reveal");
+    const whatsappLink = document.getElementById("whatsappLink");
+    const replayBtn = document.getElementById("replayBtn");
 
-    const initialName = (params.get("nome") || saved.nome || "").trim();
-    const initialMsg = (params.get("msg") || saved.msg || msgInput.value).trim();
-
-    nameInput.value = initialName;
-    msgInput.value = initialMsg;
-
-    function syncContent() {
-      const nome = nameInput.value.trim();
-      const msg = msgInput.value.trim() || "Que 2027 chegue com saúde, paz, conquistas e muitos motivos para sorrir.";
-
-      headline.textContent = nome
-        ? `Deixei uma surpresa de 2027 pra você, ${nome} ✨`
-        : "Deixei uma surpresa de 2027 pra você ✨";
-
-      greeting.textContent = nome ? `Feliz 2027, ${nome}!` : "Feliz 2027!";
-      messageEl.textContent = msg;
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ nome, msg }));
-      } catch (_) {}
+    function updateWhatsAppLink() {
+      const pageUrl = window.location.href;
+      const text = `Deixei uma surpresa de Ano Novo pra você 🥂\nToque na estrela 👇\n${pageUrl}`;
+      whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
 
-    function buildShareUrl() {
-      const url = new URL(window.location.href);
-      url.search = "";
-      const nome = nameInput.value.trim();
-      const msg = msgInput.value.trim();
-      if (nome) url.searchParams.set("nome", nome);
-      if (msg && msg !== "Que 2027 chegue com saúde, paz, conquistas e muitos motivos para sorrir.") {
-        url.searchParams.set("msg", msg);
-      }
-      return url.toString();
-    }
+    updateWhatsAppLink();
 
-    async function copyText(text, label) {
-      try {
-        await navigator.clipboard.writeText(text);
-        statusEl.textContent = `${label} copiado!`;
-      } catch (_) {
-        const area = document.createElement("textarea");
-        area.value = text;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        area.remove();
-        statusEl.textContent = `${label} copiado!`;
-      }
-    }
-
-    nameInput.addEventListener("input", syncContent);
-    msgInput.addEventListener("input", syncContent);
-
-    copyLinkBtn.addEventListener("click", () => {
-      copyText(buildShareUrl(), "Link");
-    });
-
-    copyWhatsBtn.addEventListener("click", () => {
-      const link = buildShareUrl();
-      const texto = `Deixei uma surpresa de 2027 pra você ✨\nToque na estrela 👇\n${link}`;
-      copyText(texto, "Convite do WhatsApp");
-    });
-
-    togglePanel.addEventListener("click", () => {
-      const hidden = panel.classList.toggle("hidden");
-      togglePanel.textContent = hidden ? "Mostrar" : "Ocultar";
-    });
-
-    syncContent();
-
-    // Fogos de artifício minimalistas em canvas
+    // Fogos de artifício em canvas
     const canvas = document.getElementById("fx");
     const ctx = canvas.getContext("2d");
     const particles = [];
-    const palette = ["#fafafa", "#eab308", "#fde047", "#a1a1aa"];
+    const palette = ["#fafafa", "#eab308", "#fde047", "#f59e0b", "#a1a1aa"];
 
     function resize() {
       canvas.width = window.innerWidth * devicePixelRatio;
@@ -363,32 +244,38 @@
     window.addEventListener("resize", resize);
     resize();
 
-    function burst(x, y, count = 65) {
+    function burst(x, y, count = 75) {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.8 + Math.random() * 5.2;
+        const speed = 1.8 + Math.random() * 5.6;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 1.2,
           life: 1,
-          decay: 0.012 + Math.random() * 0.015,
-          size: 2 + Math.random() * 2.6,
+          decay: 0.011 + Math.random() * 0.014,
+          size: 2 + Math.random() * 2.8,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
     }
 
+    function launchShow() {
+      const rect = starBtn.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+      setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.26, 55), 220);
+      setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.26, 55), 380);
+      setTimeout(() => burst(window.innerWidth * 0.5, window.innerHeight * 0.2, 65), 620);
+    }
+
     starBtn.addEventListener("click", () => {
       reveal.classList.add("open");
-      const rect = starBtn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      burst(cx, cy, 80);
-      setTimeout(() => burst(window.innerWidth * 0.25, window.innerHeight * 0.28, 45), 220);
-      setTimeout(() => burst(window.innerWidth * 0.75, window.innerHeight * 0.28, 45), 380);
+      updateWhatsAppLink();
+      launchShow();
     });
+
+    replayBtn.addEventListener("click", launchShow);
 
     function loop() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -396,7 +283,7 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.08;
+        p.vy += 0.085;
         p.vx *= 0.985;
         p.life -= p.decay;
 
@@ -418,3 +305,4 @@
   </script>
 </body>
 </html>
+
