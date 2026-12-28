@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
-  <title>Surpresa de Ano Novo 🥂</title>
+  <title>Surpresa de Ano Novo 2027 🥂</title>
   <style>
     :root {
       --bg: #09090b;
@@ -12,9 +12,9 @@
       --surface-2: #18181c;
       --text: #fafafa;
       --muted: #a1a1aa;
-      --border: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
       --gold: #eab308;
-      --gold-soft: rgba(234, 179, 8, 0.16);
+      --gold-soft: rgba(234, 179, 8, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,13 +27,14 @@
       overflow-x: hidden;
     }
 
+    /* Fogos agora ficam POR CIMA do cartão e da imagem, com clique livre */
     canvas#fx {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 10;
     }
 
     .app {
@@ -48,14 +49,14 @@
 
     .card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: rgba(17, 17, 20, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 36px 24px;
+      padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
     .tag {
@@ -67,7 +68,7 @@
       border: 1px solid var(--border);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -80,38 +81,38 @@
     .subtitle {
       color: var(--muted);
       font-size: 1rem;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .star-btn {
-      width: 118px;
-      height: 118px;
+      width: 114px;
+      height: 114px;
       border-radius: 999px;
-      border: 1px solid rgba(234, 179, 8, 0.45);
+      border: 1px solid rgba(234, 179, 8, 0.55);
       background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--surface-2));
       color: var(--gold);
-      font-size: 3.4rem;
+      font-size: 3.3rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.2s ease;
-      box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.35);
-      animation: pulse 2.2s infinite;
+      box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.45);
+      animation: pulse 2s infinite;
     }
 
     .star-btn:hover { transform: scale(1.06); }
     .star-btn:active { transform: scale(0.95); }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.35); }
-      50% { box-shadow: 0 0 0 18px rgba(234, 179, 8, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.45); }
+      50% { box-shadow: 0 0 0 20px rgba(234, 179, 8, 0); }
     }
 
     .reveal {
       display: none;
-      margin-top: 26px;
-      padding-top: 24px;
+      margin-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       animation: fadeUp 0.45s ease forwards;
     }
@@ -123,10 +124,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .hero-img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+      display: block;
+    }
+
     .glasses {
-      font-size: 3.2rem;
+      font-size: 2.9rem;
       line-height: 1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: inline-block;
       animation: toast 1.6s ease-in-out infinite;
     }
@@ -137,21 +147,21 @@
     }
 
     .title-new-year {
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
     }
 
     .msg {
-      margin-top: 12px;
+      margin-top: 10px;
       color: #e4e4e7;
       line-height: 1.6;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .actions {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -191,7 +201,7 @@
 
   <main class="app">
     <section class="card" aria-live="polite">
-      <div class="tag">Ano Novo</div>
+      <div class="tag">Ano Novo 2027</div>
       <h1>Deixei uma surpresa de Ano Novo pra você 🥂</h1>
       <p class="subtitle">Toque na estrela 👇</p>
 
@@ -200,10 +210,16 @@
       </button>
 
       <div id="reveal" class="reveal">
+        <img
+          src="1000435365.jpg"
+          alt="Feliz Ano Novo 2027 - Que venha um ano extraordinário!"
+          class="hero-img"
+        />
+
         <div class="glasses" aria-hidden="true">🥂</div>
         <div class="title-new-year">Feliz Ano Novo!</div>
         <p class="msg">
-          Que o novo ciclo venha com saúde, paz, prosperidade, brindes inesquecíveis e muitos fogos iluminando seus caminhos.
+          Que 2027 venha com saúde, paz, prosperidade, brindes inesquecíveis e muitos fogos iluminando seus caminhos.
         </p>
 
         <div class="actions">
@@ -230,11 +246,12 @@
 
     updateWhatsAppLink();
 
-    // Fogos de artifício em canvas
+    // Fogos de artifício de alto destaque
     const canvas = document.getElementById("fx");
     const ctx = canvas.getContext("2d");
     const particles = [];
-    const palette = ["#fafafa", "#eab308", "#fde047", "#f59e0b", "#a1a1aa"];
+    const palette = ["#ffffff", "#fde047", "#facc15", "#f59e0b", "#ffedd5", "#e5e7eb"];
+    let autoFireTimer = null;
 
     function resize() {
       canvas.width = window.innerWidth * devicePixelRatio;
@@ -244,18 +261,18 @@
     window.addEventListener("resize", resize);
     resize();
 
-    function burst(x, y, count = 75) {
+    function burst(x, y, count = 95) {
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.8 + Math.random() * 5.6;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = 2.4 + Math.random() * 6.8;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
+          vy: Math.sin(angle) * speed - 1.4,
           life: 1,
-          decay: 0.011 + Math.random() * 0.014,
-          size: 2 + Math.random() * 2.8,
+          decay: 0.0085 + Math.random() * 0.011,
+          size: 2.6 + Math.random() * 3.8,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
@@ -263,27 +280,39 @@
 
     function launchShow() {
       const rect = starBtn.getBoundingClientRect();
-      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
-      setTimeout(() => burst(window.innerWidth * 0.22, window.innerHeight * 0.26, 55), 220);
-      setTimeout(() => burst(window.innerWidth * 0.78, window.innerHeight * 0.26, 55), 380);
-      setTimeout(() => burst(window.innerWidth * 0.5, window.innerHeight * 0.2, 65), 620);
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
+      setTimeout(() => burst(window.innerWidth * 0.2, window.innerHeight * 0.25, 85), 220);
+      setTimeout(() => burst(window.innerWidth * 0.8, window.innerHeight * 0.25, 85), 380);
+      setTimeout(() => burst(window.innerWidth * 0.5, window.innerHeight * 0.18, 95), 620);
+      setTimeout(() => burst(window.innerWidth * 0.32, window.innerHeight * 0.45, 75), 900);
+      setTimeout(() => burst(window.innerWidth * 0.68, window.innerHeight * 0.45, 75), 1150);
     }
 
     starBtn.addEventListener("click", () => {
       reveal.classList.add("open");
       updateWhatsAppLink();
       launchShow();
+
+      if (!autoFireTimer) {
+        autoFireTimer = setInterval(() => {
+          const rx = window.innerWidth * (0.15 + Math.random() * 0.7);
+          const ry = window.innerHeight * (0.15 + Math.random() * 0.5);
+          burst(rx, ry, 75);
+        }, 1600);
+      }
     });
 
     replayBtn.addEventListener("click", launchShow);
 
     function loop() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.globalCompositeOperation = "lighter";
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.085;
+        p.vy += 0.08;
         p.vx *= 0.985;
         p.life -= p.decay;
 
@@ -294,11 +323,16 @@
 
         ctx.globalAlpha = Math.max(0, p.life);
         ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 14;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
       requestAnimationFrame(loop);
     }
     loop();
