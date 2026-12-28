@@ -20,43 +20,42 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       background: radial-gradient(circle at 50% 18%, #1c1c22 0%, var(--bg) 68%);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
 
-    /* Fogos agora ficam POR CIMA do cartão e da imagem, com clique livre */
     canvas#fx {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 10;
+      z-index: 20;
     }
 
     .app {
       position: relative;
       z-index: 2;
-      min-height: 100%;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 20px 14px;
     }
 
     .card {
       width: 100%;
-      max-width: 440px;
-      background: rgba(17, 17, 20, 0.88);
+      max-width: 460px;
+      background: rgba(17, 17, 20, 0.92);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 32px 22px;
+      padding: 26px 18px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .tag {
@@ -68,30 +67,30 @@
       border: 1px solid var(--border);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       line-height: 1.3;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 24px;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
     }
 
     .star-btn {
-      width: 114px;
-      height: 114px;
+      width: 108px;
+      height: 108px;
       border-radius: 999px;
-      border: 1px solid rgba(234, 179, 8, 0.55);
+      border: 1px solid rgba(234, 179, 8, 0.6);
       background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--surface-2));
       color: var(--gold);
-      font-size: 3.3rem;
+      font-size: 3.1rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -111,8 +110,8 @@
 
     .reveal {
       display: none;
-      margin-top: 24px;
-      padding-top: 22px;
+      margin-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       animation: fadeUp 0.45s ease forwards;
     }
@@ -124,19 +123,40 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-img {
+    /* Moldura da foto com os fogos por cima dela */
+    .photo-stage {
+      position: relative;
       width: 100%;
       border-radius: 18px;
-      border: 1px solid rgba(234, 179, 8, 0.45);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      border: 2px solid rgba(234, 179, 8, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      background: #000;
       margin-bottom: 18px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: auto;
       display: block;
+      object-fit: cover;
+      opacity: 1;
+    }
+
+    /* Canvas de fogos exclusivo em cima da foto */
+    canvas#photoFx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
     }
 
     .glasses {
-      font-size: 2.9rem;
+      font-size: 2.8rem;
       line-height: 1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: inline-block;
       animation: toast 1.6s ease-in-out infinite;
     }
@@ -147,21 +167,21 @@
     }
 
     .title-new-year {
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
     }
 
     .msg {
-      margin-top: 10px;
+      margin-top: 8px;
       color: #e4e4e7;
-      line-height: 1.6;
+      line-height: 1.55;
       font-size: 0.98rem;
     }
 
     .actions {
-      margin-top: 22px;
+      margin-top: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -210,11 +230,15 @@
       </button>
 
       <div id="reveal" class="reveal">
-        <img
-          src="1000435365.jpg"
-          alt="Feliz Ano Novo 2027 - Que venha um ano extraordinário!"
-          class="hero-img"
-        />
+        <div class="photo-stage" id="photoStage">
+          <img
+            id="heroImg"
+            src="./1000435365.jpg"
+            alt="Feliz Ano Novo 2027 - Que venha um ano extraordinário!"
+            class="hero-img"
+          />
+          <canvas id="photoFx"></canvas>
+        </div>
 
         <div class="glasses" aria-hidden="true">🥂</div>
         <div class="title-new-year">Feliz Ano Novo!</div>
@@ -235,6 +259,8 @@
   <script>
     const starBtn = document.getElementById("starBtn");
     const reveal = document.getElementById("reveal");
+    const photoStage = document.getElementById("photoStage");
+    const heroImg = document.getElementById("heroImg");
     const whatsappLink = document.getElementById("whatsappLink");
     const replayBtn = document.getElementById("replayBtn");
 
@@ -246,78 +272,105 @@
 
     updateWhatsAppLink();
 
-    // Fogos de artifício de alto destaque
-    const canvas = document.getElementById("fx");
-    const ctx = canvas.getContext("2d");
-    const particles = [];
+    // Fogos de tela cheia + fogos dedicados em cima da foto
     const palette = ["#ffffff", "#fde047", "#facc15", "#f59e0b", "#ffedd5", "#e5e7eb"];
+
+    const fullCanvas = document.getElementById("fx");
+    const fullCtx = fullCanvas.getContext("2d");
+    const fullParticles = [];
+
+    const photoCanvas = document.getElementById("photoFx");
+    const photoCtx = photoCanvas.getContext("2d");
+    const photoParticles = [];
+
     let autoFireTimer = null;
 
-    function resize() {
-      canvas.width = window.innerWidth * devicePixelRatio;
-      canvas.height = window.innerHeight * devicePixelRatio;
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-    }
-    window.addEventListener("resize", resize);
-    resize();
+    function resizeAll() {
+      fullCanvas.width = window.innerWidth * devicePixelRatio;
+      fullCanvas.height = window.innerHeight * devicePixelRatio;
+      fullCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 
-    function burst(x, y, count = 95) {
+      const rect = photoStage.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        photoCanvas.width = rect.width * devicePixelRatio;
+        photoCanvas.height = rect.height * devicePixelRatio;
+        photoCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      }
+    }
+
+    window.addEventListener("resize", resizeAll);
+    heroImg.addEventListener("load", resizeAll);
+
+    function burst(targetList, x, y, count = 85, power = 1) {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const speed = 2.4 + Math.random() * 6.8;
-        particles.push({
+        const speed = (2.2 + Math.random() * 5.8) * power;
+        targetList.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.4,
+          vy: Math.sin(angle) * speed - 1.1,
           life: 1,
-          decay: 0.0085 + Math.random() * 0.011,
-          size: 2.6 + Math.random() * 3.8,
+          decay: 0.009 + Math.random() * 0.011,
+          size: (2.4 + Math.random() * 3.4) * power,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
     }
 
+    function launchPhotoBursts() {
+      const w = photoStage.clientWidth || 320;
+      const h = photoStage.clientHeight || 320;
+      burst(photoParticles, w * 0.22, h * 0.22, 70, 0.9);
+      setTimeout(() => burst(photoParticles, w * 0.78, h * 0.22, 70, 0.9), 200);
+      setTimeout(() => burst(photoParticles, w * 0.5, h * 0.42, 85, 1.0), 420);
+      setTimeout(() => burst(photoParticles, w * 0.3, h * 0.65, 65, 0.85), 680);
+      setTimeout(() => burst(photoParticles, w * 0.7, h * 0.65, 65, 0.85), 900);
+    }
+
     function launchShow() {
+      resizeAll();
       const rect = starBtn.getBoundingClientRect();
-      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
-      setTimeout(() => burst(window.innerWidth * 0.2, window.innerHeight * 0.25, 85), 220);
-      setTimeout(() => burst(window.innerWidth * 0.8, window.innerHeight * 0.25, 85), 380);
-      setTimeout(() => burst(window.innerWidth * 0.5, window.innerHeight * 0.18, 95), 620);
-      setTimeout(() => burst(window.innerWidth * 0.32, window.innerHeight * 0.45, 75), 900);
-      setTimeout(() => burst(window.innerWidth * 0.68, window.innerHeight * 0.45, 75), 1150);
+      burst(fullParticles, rect.left + rect.width / 2, rect.top + rect.height / 2, 95, 1);
+      setTimeout(() => burst(fullParticles, window.innerWidth * 0.2, window.innerHeight * 0.22, 75, 1), 220);
+      setTimeout(() => burst(fullParticles, window.innerWidth * 0.8, window.innerHeight * 0.22, 75, 1), 380);
+      launchPhotoBursts();
     }
 
     starBtn.addEventListener("click", () => {
       reveal.classList.add("open");
       updateWhatsAppLink();
-      launchShow();
+      setTimeout(launchShow, 60);
 
       if (!autoFireTimer) {
         autoFireTimer = setInterval(() => {
+          const w = photoStage.clientWidth || 320;
+          const h = photoStage.clientHeight || 320;
+          burst(photoParticles, w * (0.18 + Math.random() * 0.64), h * (0.16 + Math.random() * 0.58), 65, 0.9);
+
           const rx = window.innerWidth * (0.15 + Math.random() * 0.7);
-          const ry = window.innerHeight * (0.15 + Math.random() * 0.5);
-          burst(rx, ry, 75);
-        }, 1600);
+          const ry = window.innerHeight * (0.12 + Math.random() * 0.45);
+          burst(fullParticles, rx, ry, 65, 0.95);
+        }, 1500);
       }
     });
 
     replayBtn.addEventListener("click", launchShow);
 
-    function loop() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    function renderParticles(ctx, list, width, height) {
+      ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = "lighter";
 
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
+      for (let i = list.length - 1; i >= 0; i--) {
+        const p = list[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.08;
+        p.vy += 0.075;
         p.vx *= 0.985;
         p.life -= p.decay;
 
         if (p.life <= 0) {
-          particles.splice(i, 1);
+          list.splice(i, 1);
           continue;
         }
 
@@ -333,8 +386,15 @@
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
+    }
+
+    function loop() {
+      renderParticles(fullCtx, fullParticles, window.innerWidth, window.innerHeight);
+      renderParticles(photoCtx, photoParticles, photoStage.clientWidth || 1, photoStage.clientHeight || 1);
       requestAnimationFrame(loop);
     }
+
+    resizeAll();
     loop();
   </script>
 </body>
